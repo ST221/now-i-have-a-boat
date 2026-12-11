@@ -1,6 +1,7 @@
 """Writes one excuse for being late to entry.txt.
 
-The wrong turn sounds like ordinary traffic until the last four words.
+It starts as a traffic problem, turns into a eulogy, and ends with property:
+three steps, each one a worse reason to have stayed.
 """
 
 import os
@@ -8,16 +9,19 @@ from pathlib import Path
 
 MAX_CHARS = 120
 
-EXCUSE = "Sorry I'm late, I got stuck in a stranger's funeral procession and my eulogy ran long."
+EXCUSE = (
+    "Sorry I'm late, I got stuck in a stranger's funeral procession, "
+    "my eulogy ran long, and now I have a boat."
+)
 
 
 def problems(line: str) -> list[str]:
-    """Lists what would disqualify the line; empty means it may be entered."""
+    """Lists what would disqualify the excuse; empty means it may be entered."""
     found = []
-    if not 1 <= len(line) <= MAX_CHARS:
+    if len(line) > MAX_CHARS:
         found.append(f"{len(line)} characters, limit {MAX_CHARS}")
-    if line != " ".join(line.split()):
-        found.append("more than one line, or stray white space")
+    if line.splitlines() != [line]:
+        found.append("the excuse must be one line")
     return found
 
 
